@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu de gestion - Connexion</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 320px;
+  }
+  h2 { text-align: center; }
+  select, input, button {
+    width: 100%; padding: 10px; margin: 8px 0;
+  }
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: #0056b3; }
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Connexion au pays</h2>
+    <select id="country">
+      <option value="">Choisir un pays</option>
+      <option value="RF">République Française</option>
+      <option value="EAD">Etat Autoritaire d'Eldia</option>
+      <option value="CAR">E.F Cariboukistan</option>
+      <option value="AEGIS">AEGIS group</option>
+      <option value="EUM">Etats Unis du Mexique</option>
+      <option value="PA">Protectorat Allemand</option>
+      <option value="EUA">États-Unis</option>
+      <option value="RA">République d'Argentine</option>
+      <option value="UKR">RSS Ukraine</option>
+      <option value="URSS">URSS</option>
+      <option value="RDB">Royaume de Belgique</option>
+    </select>
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button onclick="login()">Se connecter</button>
+  </div>
+
+<script>
+const comptes = {
+  "RF":"1234",
+  "EAD":"1234",
+  "CAR":"1234",
+  "AEGIS":"1234",
+  "EUM":"1234",
+  "PA":"1234",
+  "EUA":"1234",
+  "RA":"1234",
+  "UKR":"1234",
+  "URSS":"1234",
+  "RDB":"1234"
+};
+
+function login(){
+  const country=document.getElementById("country").value;
+  const password=document.getElementById("password").value;
+
+  if(!country){ alert("Choisissez un pays"); return; }
+  if(comptes[country]===password){
+    localStorage.setItem("playerCountry", country);
+    localStorage.setItem("balance", localStorage.getItem("balance_"+country) || "100000000");
+    window.location.href="game.html";
+  } else {
+    alert("Identifiants incorrects");
+  }
+}
+</script>
+</body>
+</html>
